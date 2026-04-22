@@ -9,10 +9,6 @@ const init = `
     code TEXT UNIQUE
   );
 `
-
 database.exec(init);
 
-
-export default database;
-
-
+export { database };
