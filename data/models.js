@@ -7,6 +7,12 @@ const insertData = database.prepare(`
 `, { returnArrays: true });
 
 
+const urlLookUp = database.prepare(`
+  SELECT * FROM codes
+  WHERE url = ?
+`, { returnArrays: true })
+
 export {
   insertData,
+  urlLookUp
 }
