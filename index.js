@@ -1,6 +1,9 @@
 import express from "express";
 import generateShortCode from "./utils.js";
-import { urlLookUp, shortCodeLookUp } from "./data/models.js";
+import {
+  urlLookUp, shortCodeLookUp,
+  updateURL, deleteURL
+} from "./data/models.js";
 
 const app = express();
 
@@ -56,6 +59,36 @@ app.get('/v1/shorten/:shortCode', async (req, res) => {
   res.status(200).json({
     id, url, code
   });
+
+});
+
+/* update an exisitng short code with new url */
+app.put('/v1/shorten/:shortCode', validateURLs, (req, res) => {
+
+  const url_id = shortCodeLookUp.get(req.params.shortCode)[0];
+
+  const newURL = req.body.url;
+
+  const [id, url, code] = updateURL.get(newURL, url_id);
+
+  /*
+   * this endpoint should return 404 not found in case the short code was not found in the database
+   */
+
+  res.status(200).json({
+    id, url, code
+  });
+
+});
+
+
+app.delete('/v1/shorten/:shortCode', (req, res) => {
+
+  const id = shortCodeLookUp.get(req.params.shortCode)[0];
+
+  const result = deleteURL.get(id);
+
+  res.status(204).json({ message: "deleted" });
 
 });
 

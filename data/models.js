@@ -17,8 +17,23 @@ const shortCodeLookUp = database.prepare(`
   WHERE code = ?
 `, { returnArrays: true });
 
+const updateURL = database.prepare(`
+  UPDATE codes
+  SET url = ?
+  WHERE id = ?
+  RETURNING id, url, code
+`, { returnArrays: true });
+
+
+const deleteURL = database.prepare(`
+  DELETE FROM codes
+  WHERE id = ?
+`);
+
 export {
   insertData,
   urlLookUp,
-  shortCodeLookUp
+  shortCodeLookUp,
+  updateURL,
+  deleteURL
 }
