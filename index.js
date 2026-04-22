@@ -1,6 +1,6 @@
 import express from "express";
 import generateShortCode from "./utils.js";
-import { urlLookUp } from "./data/models.js";
+import { urlLookUp, shortCodeLookUp } from "./data/models.js";
 
 const app = express();
 
@@ -42,6 +42,21 @@ app.post("/v1/shorten", validateURLs, async (req, res) => {
    */
 
   res.status(201).json({ short_code });
+});
+
+/* retrive original url from the database */
+app.get('/v1/shorten/:shortCode', async (req, res) => {
+
+  /*
+   * this endpoint should also return a 404 not found if the there is no url for the short code submited by the user.
+   */
+
+  const [id, url, code] = shortCodeLookUp.get(req.params.shortCode);
+
+  res.status(200).json({
+    id, url, code
+  });
+
 });
 
 /* check the health of the api */

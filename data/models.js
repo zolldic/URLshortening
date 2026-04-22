@@ -10,9 +10,15 @@ const insertData = database.prepare(`
 const urlLookUp = database.prepare(`
   SELECT * FROM codes
   WHERE url = ?
-`, { returnArrays: true })
+`, { returnArrays: true });
+
+const shortCodeLookUp = database.prepare(`
+  SELECT * FROM codes
+  WHERE code = ?
+`, { returnArrays: true });
 
 export {
   insertData,
-  urlLookUp
+  urlLookUp,
+  shortCodeLookUp
 }
