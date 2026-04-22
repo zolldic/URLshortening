@@ -1,4 +1,6 @@
 import express from "express";
+import generateShortCode from "./utils.js";
+import { urlLookUp } from "./data/models.js";
 
 const app = express();
 
@@ -15,12 +17,31 @@ async function validateURLs(req, res, next) {
       message: e.message,
     });
   }
-  next();
 }
 
 /* POST a long URL */
 app.post("/v1/shorten", validateURLs, async (req, res) => {
-  res.status(201).json({ body: "created" });
+
+  let short_code = '';
+
+  const data = urlLookUp.get(req.body.url);
+
+  if (data != undefined) {
+    short_code = data[2];
+  } else {
+    short_code = await generateShortCode(req.body.url);
+  }
+
+  /*
+   * in a production system, the short_code will be returned to the end user with prefix,
+   * when a user click on the url it will be redirected to the original url, with 302 temporarly redirected status code
+   * this flow ensure that when a user click on the shorted link the request always hits the server and this is important for analytics
+   * of course this is going to introduce latency in constract to 301 status code where the broswer will cach the response and clicking on the short link
+   * by the user will never reach the server, because the broswer will handle the routing to the link.
+   * in a real-world system a caching layer is critical to solve the latency problem that the 302 temporarly redirect status code introduce
+   */
+
+  res.status(201).json({ short_code });
 });
 
 /* check the health of the api */
