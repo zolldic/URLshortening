@@ -1,9 +1,9 @@
 {
   "name": "urlshortening",
   "version": "1.0.0",
-  "description": "",
-  "license": "ISC",
-  "author": "",
+  "description": "This repository provides a robust API service for creating, managing, and tracking short URLs. The service allows users to convert long",
+  "license": "MIT",
+  "author": "zolldic",
   "type": "module",
   "main": "index.js",
   "scripts": {
